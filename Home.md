@@ -7,7 +7,9 @@
 ### 1. What properties should a shortened URL possess, and what architectural decisions or algorithms would you devise to guarantee those properties?
 
 (i)- A shortened url should be hosted at a short domain like `bit.ly`
+
 (ii)- A short encoded string that can be decoded to some unique identification which can be matched to the original URL.
+
 (iii)- The shortened url must be a valid URL
 
 In our case I have designed an algorithm that uses `base-58` to encode a unique Integer ID which is incremented sequentially on each new URL being saved. This encoded string becomes a shortened URL.
@@ -18,7 +20,7 @@ For this we can implement a short solution that will check whether or not we hav
 
 As for vulnerabilities, people can redirect users to unwanted websites by masking behind our url shortner.
 
-### 3. We would like to allow the users to specify an expiration period for the generated URL?How will you accommodate this feature into your solution?
+### 3. We would like to allow the users to specify an expiration period for the generated URL? How will you accommodate this feature into your solution?
 
 We can simply add a new field in our UrlSchema like `expires_at: Date` which will be set to the date/time of the url expiry and we can implement a simple server side check that will not redirect users to the original url if the duration between `expires_at` is reached. This will also set a `deleted` flag which will help refilling this slot for later use.
 
